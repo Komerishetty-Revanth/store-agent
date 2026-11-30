@@ -15,15 +15,15 @@ START_ITEMS = [
     ("sugar", 45, "kg", 50),
     ("rice", 60, "kg", 100),
     ("wheat flour", 40, "kg", 80),
-    ("salt", 20, "packet", 40),
-    ("tea", 120, "packet", 30),
-    ("biscuit", 10, "packet", 100),
-    ("milk", 30, "packet", 40),
+    ("salt", 20, "set-pack", 100),
+    ("tea", 10, "packet", 30),
+    ("biscuit", 10, "packets", 100),
+    ("milk", 30, "packets", 40),
     ("oil", 150, "litre", 30),
-    ("soap", 35, "piece", 60),
-    ("eggs", 7, "piece", 120),
+    ("soap", 35, "full-pack", 60),
+    ("eggs", 7.5, "tray", 140),
     ("dal", 110, "kg", 40),
-    ("maggi", 14, "packet", 80),
+    ("maggi", 15, "packets", 100),
 ]
 
 # hindi / other names people say in shop
@@ -51,12 +51,12 @@ WORD_NUMBERS = {
 }
 
 UNIT_WORDS = ["kg", "kilo", "kilos", "litre", "liter", "packet", "packets",
-              "piece", "pieces", "pcs", "gram", "grams"]
+              "tray", "full-pack", "pcs", "gram", "grams"]
 
 SKIP_WORDS = ["add", "please", "give", "me", "a", "an", "of", "the", "de", "dena"]
 
 
-def positive_number(value):
+def positive(value):
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return None
     try:
@@ -72,7 +72,7 @@ def get_db():
     return conn
 
 
-def setup_database():
+def set_database():
     conn = get_db()
     conn.execute("CREATE TABLE IF NOT EXISTS products "
                  "(name TEXT PRIMARY KEY, price REAL, unit TEXT, stock REAL)")
@@ -123,7 +123,7 @@ def get_number(word):
     return None
 
 
-def read_order(text):
+def read_orders(text):
     """turn spoken sentence into list of items"""
     text = text.lower().replace(",", " and ")
     pieces = re.split(r" and | aur | then ", text)
@@ -198,7 +198,7 @@ def parse_voice():
     if text.lower() in ["total", "bill", "done", "checkout", "hisab"]:
         return jsonify({"command": "checkout"})
 
-    items, not_found = read_order(text)
+    items, not_found = read_orders(text)
     return jsonify({"items": items, "unknown": not_found})
 
 
@@ -218,14 +218,14 @@ def checkout():
     if not isinstance(customer, str) or not isinstance(paid, bool):
         return jsonify({"error": "Customer must be text and paid must be true or false"}), 400
 
-    normalized_items = []
+    normal_items = []
     for item in items:
         if not isinstance(item, dict) or not isinstance(item.get("name"), str):
             return jsonify({"error": "Each item must have a product name"}), 400
-        qty = positive_number(item.get("qty"))
+        qty = positive(item.get("qty"))
         if qty is None:
             return jsonify({"error": "Item quantity must be a positive number"}), 400
-        normalized_items.append((item["name"], qty))
+        normal_items.append((item["name"], qty))
 
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     conn = get_db()
@@ -233,7 +233,7 @@ def checkout():
         conn.execute("BEGIN IMMEDIATE")
         bill_items = []
         total = 0
-        for name, qty in normalized_items:
+        for name, qty in normal_items:
             product = conn.execute(
                 "SELECT name, price FROM products WHERE name = ?",
                 (name,),
@@ -285,14 +285,14 @@ def all_products():
     return jsonify([dict(r) for r in rows])
 
 
-@app.route("/api/restock", methods=["POST"])
-def restock():
+@app.route("/api/restocking", methods=["POST"])
+def restocking():
     data = request.get_json(silent=True)
     if not isinstance(data, dict):
         return jsonify({"error": "Request must be a JSON object"}), 400
 
     name = data.get("name")
-    qty = positive_number(data.get("qty"))
+    qty = positive(data.get("qty"))
     if not isinstance(name, str) or not name:
         return jsonify({"error": "Product name is required"}), 400
     if qty is None:
@@ -327,7 +327,7 @@ def restock():
 
 
 @app.route("/api/bills")
-def recent_bills():
+def recent_due():
     today = datetime.now().strftime("%Y-%m-%d")
     conn = get_db()
     rows = conn.execute("SELECT * FROM bills ORDER BY id DESC LIMIT 10").fetchall()
@@ -378,7 +378,7 @@ def low_stock():
     return jsonify([dict(r) for r in rows])
 
 
-setup_database()
+set_database()
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=3000)
