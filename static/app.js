@@ -258,7 +258,7 @@ function readLocalizedCommands(command, submittedCommand) {
             return true;
         }
 
-        finishCommand(removeingStock(productName), submittedCommand);
+        finishCommand(removeStock(productName), submittedCommand);
         return true;
     }
 
@@ -354,7 +354,7 @@ function readCommands(command) {
 
     const removeMatch = cleanCommand.match(/^(?:remove|delete)\s+(.+)$/);
     if (removeMatch) {
-        finishCommand(removeingStock(removeMatch[1].trim()), submittedCommand);
+        finishCommand(removeStock(removeMatch[1].trim()), submittedCommand);
         return;
     }
     
@@ -390,7 +390,7 @@ function readCommands(command) {
 }
 
 
-async function removeingStock(productName) {
+async function removeStock(productName) {
     const response = await fetch(
         `/api/stock?search=${encodeURIComponent(productName)}`
     );
