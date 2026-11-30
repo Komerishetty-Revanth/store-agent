@@ -224,7 +224,7 @@ const localizedFillers = new Set([
     "में", "का", "की", "के", "को", "से", "कृपया",
     "है", "हैं", "मेंसे", "mein", "me", "ka", "ki",
     "ke", "ko", "se", "hai", "hain", "లో", "కు",
-    "కి", "యొక్క", "దయచేసి", "ఉంది", "ఉన్నాయి",
+    "కి", "యొక్క", "దయచేసి", "స్టాక్", "ఉంది", "ఉన్నాయి",
     "లోని", "నిల్వ", "lo", "ku", "yokka"
 ]);
 
@@ -322,7 +322,7 @@ function readLocalizedCommands(command, submittedCommand) {
 
 
 
-function readingCommands(command) {
+function readCommands(command) {
     const cleanCommand = command.trim().toLowerCase();
     const submittedCommand = commandInput.value.trim();
 
