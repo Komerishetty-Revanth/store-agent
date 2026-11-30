@@ -149,19 +149,34 @@ const localizedAddWords = new Set([
 ]);
 
 const localizedRemoveWords = new Set([
-    "remove", "review", "check", "how much", "stock of", "available",
-    "हटाओ", "हटाएं", "जाँच", "जांच", "देखो", "देखें", "बताओ", "बताइए",
-    "dekho", "batao", "dikhao", "kitna",
-    "తొలగించు", "తొలగించండి", "చూడండి", "చూడు", "చెప్పండి", "చెప్పు",
-    "chudandi", "cheppandi"
+    "remove", "delete",
+    "हटाओ", "हटाएं", "हटाइए", "निकालो", "निकालें", "मिटाओ",
+    "hatao", "hataiye", "nikalo", "nikale", "mitao",
+    "తొలగించు", "తొలగించండి", "తీసేయి", "తీసేయండి", "తీసివేయి",
+    "తీసివేయండి", "తీయండి", "tolaginchu", "tolaginchandi",
+    "teesey", "teeseyandi", "teesiveyandi", "teeyandi"
 ]);
 
 const localizedReviewWords = new Set([
-    "देखो", "देखें", "बताओ", "बताइए", "बताएं", "दिखाओ", "चेक", "जांच",
+    "review", "check", "देखो", "देखें", "बताओ", "बताइए", "बताएं", "दिखाओ", "चेक", "जांच",
     "जाँच", "कितना", "कितनी", "कितने", "dekho", "batao", "dikhao", "kitna",
     "చూడండి", "చూడు", "చెప్పండి", "చెప్పు", "చెక్", "ఎంత", "ఎన్ని",
     "ఏమిటి", "ఏముంది", "చూపించు", "chudandi", "cheppandi", "entha"
 ]);
+
+const localizedProductAliases = {
+    "दूध": "milk", "పాలు": "milk",
+    "चीनी": "sugar", "शक्कर": "sugar", "చక్కెర": "sugar",
+    "चावल": "rice", "బియ్యం": "rice",
+    "आटा": "wheat flour", "పిండి": "wheat flour",
+    "नमक": "salt", "ఉప్పు": "salt",
+    "चाय": "tea", "టీ": "tea",
+    "तेल": "oil", "నూనె": "oil",
+    "साबुन": "soap", "సబ్బు": "soap",
+    "अंडा": "eggs", "अंडे": "eggs", "గుడ్డు": "eggs", "గుడ్లు": "eggs",
+    "दाल": "dal", "పప్పు": "dal",
+    "मैगी": "maggi", "మ్యాగీ": "maggi"
+};
 
 const localizedUnits = {
     "kg": "kg", "kilo": "kg", "kilos": "kg", "kilogram": "kg",
@@ -209,6 +224,26 @@ function readLocalizedCommands(command, submittedCommand) {
         .trim()
         .split(/\s+/);
     const isAdding = words.some((word) => localizedAddWords.has(word));
+    const isRemoving = words.some((word) => localizedRemoveWords.has(word));
+    const productWords = words.map((word) => localizedProductAliases[word] || word);
+
+    if (isRemoving) {
+        const productName = productWords
+            .filter((word) =>
+                !localizedRemoveWords.has(word) &&
+                !localizedFillers.has(word) &&
+                !localizedUnits[word]
+            )
+            .join(" ");
+
+        if (!productName) {
+            showMessages("Please include the product name you want to remove.", true);
+            return true;
+        }
+
+        finishCommand(removeStock(productName), submittedCommand);
+        return true;
+    }
 
     if (isAdding) {
         const quantityWord = words.find((word) =>
@@ -226,7 +261,7 @@ function readLocalizedCommands(command, submittedCommand) {
 
         const unitWord = words.find((word) => localizedUnits[word]);
         const unit = localizedUnits[unitWord] || "units";
-        const productName = words
+        const productName = productWords
             .filter((word) =>
                 !/^\d+(?:\.\d+)?$/.test(word) &&
                 !Object.prototype.hasOwnProperty.call(localizedNumbers, word) &&
@@ -246,10 +281,11 @@ function readLocalizedCommands(command, submittedCommand) {
     }
 
     if (words.some((word) => localizedReviewWords.has(word))) {
-        const productName = words
+        const productName = productWords
             .filter((word) =>
                 !localizedReviewWords.has(word) &&
                 !localizedReviewFillers.has(word) &&
+                !localizedAddWords.has(word) &&
                 !localizedUnits[word]
             )
             .join(" ");
@@ -291,12 +327,17 @@ function readCommands(command) {
         }
 
         finishCommand(
-            addStocks(productName, quantity, normaliseUnit(unit)),
+            addStocks(productName, quantity, normalUnit(unit)),
             submittedCommand
         );
         return;
     }
 
+    const removeMatch = cleanCommand.match(/^(?:remove|delete)\s+(.+)$/);
+    if (removeMatch) {
+        finishCommand(removeStock(removeMatch[1].trim()), submittedCommand);
+        return;
+    }
     
     let productName = cleanCommand
         .replace(/^review\s+/, "")
@@ -327,6 +368,36 @@ function readCommands(command) {
         "Command not recognised. Try: add 10 packets of milk, or review milk stock.",
         true
     );
+}
+
+
+async function removeStock(productName) {
+    const response = await fetch(
+        `/api/stock?search=${encodeURIComponent(productName)}`
+    );
+
+    if (!response.ok) {
+        throw new Error("Could not find the product to remove.");
+    }
+
+    const products = await response.json();
+    const exactProduct = products.find(
+        (product) => product.product_name.toLowerCase() === productName.toLowerCase()
+    );
+
+    if (!exactProduct) {
+        showMessages(`I could not find ${productName} in your stock.`, true);
+        return false;
+    }
+
+    const confirmed = window.confirm(
+        `Remove ${exactProduct.product_name} from your stock?`
+    );
+    if (!confirmed) {
+        return false;
+    }
+
+    return deleteProduct(exactProduct.id, false);
 }
 
 
@@ -423,10 +494,11 @@ function stopRecognition() {
 }
 
 
-async function deleteProduct(productId) {
-    const confirmed = window.confirm("Delete this product from stock?");
+async function deleteProduct(productId, confirmRemoval = true) {
+    const confirmed = !confirmRemoval ||
+        window.confirm("Delete this product from stock?");
     if (!confirmed) {
-        return;
+        return false;
     }
 
     try {
@@ -441,8 +513,10 @@ async function deleteProduct(productId) {
 
         showMessages("Product removed.");
         await loadStocking(searchInput.value.trim());
+        return true;
     } catch (error) {
         showMessages(error.message, true);
+        return false;
     }
 }
 

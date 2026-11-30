@@ -12,10 +12,11 @@ Open [http://localhost:3000](http://localhost:3000). This starts a local copy; i
 
 ## What it does
 
-- Add stock by typing a command such as `add 10 packets of milk`, or use browser speech recognition.
-- Check stock with commands such as `review milk stock`.
-- Hindi examples: `दूध में 10 पैकेट जोड़ो` and `दूध का स्टॉक बताओ`.
-- Telugu examples: `పది ప్యాకెట్లు పాలు జోడించండి` and `పాలు స్టాక్ ఎంత ఉంది`. Speak product names as they appear in your inventory.
+- Add stock with `add 10 packets of milk`, `दूध में 10 पैकेट जोड़ो`, or `పది ప్యాకెట్లు పాలు జోడించండి`.
+- Check stock with `review milk stock`, `दूध का स्टॉक बताओ`, or `పాలు స్టాక్ ఎంత ఉంది`.
+- Remove a product with `remove milk`, `दूध हटाओ`, or `పాలు తొలగించండి`. The app asks you to confirm before deleting it.
+- Hindi and Telugu product names in these examples map to their English inventory names (for example, दूध/పాలు means `milk`). For other products, use the product name shown in your inventory.
+- Type a command or select its recognition language before speaking. After recognition, review the text and press **Run the command**.
 - Search the inventory and remove products from the table.
 
 ## Data and privacy
