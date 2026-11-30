@@ -129,40 +129,49 @@ function finishCommand(action, submittedCommand) {
 
 
 const localizedNumbers = {
-    "एक": 1, "दो": 2, "तीन": 3, "चार": 4, "पांच": 5, "पाँच": 5,
-    "छह": 6, "छः": 6, "सात": 7, "आठ": 8, "नौ": 9, "दस": 10,
-    "ఒకటి": 1, "ఒక": 1, "రెండు": 2, "మూడు": 3, "నాలుగు": 4,
-    "ఐదు": 5, "ఆరు": 6, "ఏడు": 7, "ఎనిమిది": 8, "తొమ్మిది": 9,
-    "పది": 10,
-    "ek": 1, "do": 2, "teen": 3, "char": 4, "panch": 5, "paanch": 5,
-    "chhe": 6, "cheh": 6, "saat": 7, "aath": 8, "nau": 9, "das": 10,
-    "okati": 1, "rendu": 2, "moodu": 3, "nalugu": 4, "aidu": 5,
-    "aaru": 6, "edu": 7, "enimidi": 8, "tommidi": 9, "padi": 10
+    "एक": 1, "दो": 2, "तीन": 3, "चार": 4, "पांच": 5,
+    "पाँच": 5, "छह": 6, "सात": 7, "आठ": 8, "नौ": 9, "दस": 10,
+    "ఒకటి": 1, "ఒక": 1, "రెండు": 2, "మూడు": 3,
+    "నాలుగు": 4, "ఐదు": 5, "ఆరు": 6, "ఏడు": 7,
+    "ఎనిమిది": 8, "తొమ్మిది": 9, "పది": 10,
+    "one": 1, "two": 2, "three": 3, "four": 4,
+    "five": 5, "six": 6, "seven": 7, "eight": 8,
+    "nine": 9, "ten": 10,
+    "ek": 1, "do": 2, "teen": 3, "char": 4,
+    "panch": 5, "paanch": 5, "chhe": 6, "saat": 7,
+    "aath": 8, "nau": 9, "das": 10,
+    "okati": 1, "rendu": 2, "moodu": 3, "nalugu": 4,
+    "aidu": 5, "aaru": 6, "edu": 7, "enimidi": 8,
+    "tommidi": 9, "padi": 10
 };
 
 const localizedAddWords = new Set([
-    "add",
-    "जोड़ो", "जोड़ें", "जोड़िए", "डालो", "डालें", "बढ़ाओ", "मिलाओ",
-    "jodo", "jod", "dalo", "daalo", "badhao",
-    "జోడించు", "జోడించండి", "చేర్చు", "చేర్చండి", "వేయండి", "పెట్టండి",
-    "కలపండి", "పెంచండి", "jodinchu", "kalapandi"
+    "add", "जोड़ो", "जोड़ें", "जोड़िए", "डालो", "डालें",
+    "बढ़ाओ", "मिलाओ", "jodo", "jod", "dalo", "daalo",
+    "badhao", "జోడించు", "జోడించండి", "చేర్చు",
+    "చేర్చండి", "వేయండి", "పెట్టండి", "కలపండి",
+    "పెంచండి", "jodinchu", "kalapandi"
 ]);
 
 const localizedRemoveWords = new Set([
-    "remove", "delete",
-    "हटाओ", "हटाएं", "हटाइए", "निकालो", "निकालें", "मिटाओ",
-    "hatao", "hataiye", "nikalo", "nikale", "mitao",
-    "తొలగించు", "తొలగించండి", "తీసేయి", "తీసేయండి", "తీసివేయి",
-    "తీసివేయండి", "తీయండి", "tolaginchu", "tolaginchandi",
-    "teesey", "teeseyandi", "teesiveyandi", "teeyandi"
+    "remove", "delete", "हटाओ", "हटाएं", "हटाइए",
+    "निकालो", "निकालें", "मिटाओ", "hatao", "hataiye",
+    "nikalo", "nikale", "mitao", "తొలగించు",
+    "తొలగించండి", "తీసేయి", "తీసేయండి", "తీసివేయి",
+    "తీసివేయండి", "తీయండి", "tolaginchu",
+    "tolaginchandi", "teesey", "teeseyandi", "teeyandi"
 ]);
 
 const localizedReviewWords = new Set([
-    "review", "check", "देखो", "देखें", "बताओ", "बताइए", "बताएं", "दिखाओ", "चेक", "जांच",
-    "जाँच", "कितना", "कितनी", "कितने", "dekho", "batao", "dikhao", "kitna",
-    "చూడండి", "చూడు", "చెప్పండి", "చెప్పు", "చెక్", "ఎంత", "ఎన్ని",
-    "ఏమిటి", "ఏముంది", "చూపించు", "chudandi", "cheppandi", "entha"
+    "review", "check", "देखो", "देखें", "बताओ",
+    "बताइए", "बताएं", "दिखाओ", "चेक", "जांच",
+    "जाँच", "कितना", "कितनी", "कितने", "dekho",
+    "batao", "dikhao", "kitna", "చూడండి", "చూడు",
+    "చెప్పండి", "చెప్పు", "చెక్", "ఎంత", "ఎన్ని",
+    "ఏమిటి", "ఏముంది", "చూపించు", "chudandi",
+    "cheppandi", "entha"
 ]);
+
 
 const localizedProductAliases = {
     "दूध": "milk", "పాలు": "milk",
@@ -173,103 +182,114 @@ const localizedProductAliases = {
     "चाय": "tea", "టీ": "tea",
     "तेल": "oil", "నూనె": "oil",
     "साबुन": "soap", "సబ్బు": "soap",
-    "अंडा": "eggs", "अंडे": "eggs", "గుడ్డు": "eggs", "గుడ్లు": "eggs",
+    "अंडा": "eggs", "अंडे": "eggs",
+    "గుడ్డు": "eggs", "గుడ్లు": "eggs",
     "दाल": "dal", "పప్పు": "dal",
-    "मैगी": "maggi", "మ్యాగీ": "maggi"
+    "मैगी": "maggi", "మ్యాగీ": "maggi",
+    "बिस्कुट": "biscuits", "బిస్కెట్లు": "biscuits",
+    "ब्रेड": "bread", "బ్రెడ్": "bread",
+    "दही": "curd", "పెరుగు": "curd",
+    "घी": "ghee", "నెయ్యి": "ghee",
+    "मक्खन": "butter", "వెన్న": "butter"
 };
 
+
 const localizedUnits = {
-    "kg": "kg", "kilo": "kg", "kilos": "kg", "kilogram": "kg",
-    "kilograms": "kg", "किलो": "kg", "किलोग्राम": "kg",
-    "కిలో": "kg", "కిలోలు": "kg", "కిలోల": "kg",
-    "కిలోగ్రాము": "kg", "కిలోగ్రాములు": "kg",
-    "g": "g", "gram": "g", "grams": "g", "ग्राम": "g",
-    "గ్రాము": "g", "గ్రాములు": "g", "గ్రాముల": "g",
+    "kg": "kg", "kilo": "kg", "kilos": "kg",
+    "kilogram": "kg", "kilograms": "kg",
+    "किलो": "kg", "కిలో": "kg", "కిలోలు": "kg",
+    "g": "g", "gram": "g", "grams": "g",
+    "ग्राम": "g", "గ్రాము": "g", "గ్రాములు": "g",
     "l": "litre", "litre": "litre", "litres": "litre",
-    "liter": "litre", "liters": "litre", "लीटर": "litre",
-    "లీటరు": "litre", "లీటర్లు": "litre", "లీటర్ల": "litre",
-    "packet": "packets", "packets": "packets", "पैकेट": "packets",
-    "पैकेटों": "packets", "पैकेट्स": "packets",
-    "ప్యాకెట్": "packets", "ప్యాకెట్లు": "packets", "ప్యాకెట్ల": "packets",
-    "piece": "pieces", "pieces": "pieces", "पीस": "pieces",
-    "टुकड़े": "pieces", "పీసు": "pieces", "పీసులు": "pieces",
-    "box": "boxes", "boxes": "boxes", "बॉक्स": "boxes", "डिब्बे": "boxes",
+    "liter": "litre", "liters": "litre",
+    "लीटर": "litre", "లీటరు": "litre", "లీటర్లు": "litre",
+    "packet": "packets", "packets": "packets",
+    "पैकेट": "packets", "ప్యాకెట్": "packets",
+    "पैकेटों": "packets", "ప్యాకెట్లు": "packets",
+    "piece": "pieces", "pieces": "pieces",
+    "पीस": "pieces", "टुकड़े": "pieces",
+    "పీసు": "pieces", "పీసులు": "pieces",
+    "box": "boxes", "boxes": "boxes",
+    "बॉक्स": "boxes", "डिब्बे": "boxes",
     "బాక్స్": "boxes", "పెట్టె": "boxes",
-    "bottle": "bottles", "bottles": "bottles", "बोतल": "bottles",
-    "बोतलें": "bottles", "సీసా": "bottles", "సీసాలు": "bottles",
-    "unit": "units", "units": "units", "इकाई": "units",
-    "యూనిట్": "units", "యూనిట్లు": "units"
+    "bottle": "bottles", "bottles": "bottles",
+    "बोतल": "bottles", "बोतलें": "bottles",
+    "సీసా": "bottles", "సీసాలు": "bottles",
+    "unit": "units", "units": "units",
+    "इकाई": "units", "యూనిట్": "units"
 };
 
 const localizedFillers = new Set([
-    "of", "the", "please", "stock", "स्टॉक", "में", "का", "की", "के",
-    "को", "से", "कृपया", "है", "हैं", "मेंसे",
-    "mein", "me", "ka", "ki", "ke", "ko", "se", "hai", "hain",
-    "లో", "కు", "కి", "యొక్క", "స్టాక్", "దయచేసి",
-    "ఉంది", "ఉన్నాయి", "లోని", "నిల్వ", "lo", "ku", "ki", "yokka"
+    "of", "the", "please", "stock", "स्टॉक",
+    "में", "का", "की", "के", "को", "से", "कृपया",
+    "है", "हैं", "मेंसे", "mein", "me", "ka", "ki",
+    "ke", "ko", "se", "hai", "hain", "లో", "కు",
+    "కి", "యొక్క", "దయచేసి", "ఉంది", "ఉన్నాయి",
+    "లోని", "నిల్వ", "lo", "ku", "yokka"
 ]);
 
-const localizedReviewFillers = new Set([
-    "of", "the", "please", "stock", "स्टॉक", "में", "का", "की", "के",
-    "को", "से", "कृपया", "है", "हैं", "मेंसे",
-    "mein", "me", "ka", "ki", "ke", "ko", "se", "hai", "hain",
-    "లో", "కు", "కి", "యొక్క", "స్టాక్", "దయచేసి",
-    "ఉంది", "ఉన్నాయి", "లోని", "నిల్వ", "lo", "ku", "ki", "yokka"
-]);
-
+const localizedReviewFillers = localizedFillers;
 function readLocalizedCommands(command, submittedCommand) {
+
     const words = command
         .toLowerCase()
         .replace(/[.,!?।]/g, " ")
         .trim()
         .split(/\s+/);
-    const isAdding = words.some((word) => localizedAddWords.has(word));
-    const isRemoving = words.some((word) => localizedRemoveWords.has(word));
-    const productWords = words.map((word) => localizedProductAliases[word] || word);
+
+    const isAdding = words.some(word => localizedAddWords.has(word));
+    const isRemoving = words.some(word => localizedRemoveWords.has(word));
+    const isReviewing = words.some(word => localizedReviewWords.has(word));
+
+    const productWords = words.map(word =>
+        localizedProductAliases[word] || word
+    );
 
     if (isRemoving) {
-        const productName = productWords
-            .filter((word) =>
-                !localizedRemoveWords.has(word) &&
-                !localizedFillers.has(word) &&
-                !localizedUnits[word]
-            )
-            .join(" ");
+
+        const productName = productWords.filter((word, index) =>
+            !localizedRemoveWords.has(words[index]) &&
+            !localizedFillers.has(words[index]) &&
+            !localizedUnits[words[index]]
+        ).join(" ");
 
         if (!productName) {
             showMessages("Please include the product name you want to remove.", true);
             return true;
         }
 
-        finishCommand(removeStock(productName), submittedCommand);
+        finishCommand(removeingStock(productName), submittedCommand);
         return true;
     }
 
     if (isAdding) {
-        const quantityWord = words.find((word) =>
+
+        const quantityWord = words.find(word =>
             /^\d+(?:\.\d+)?$/.test(word) ||
             Object.prototype.hasOwnProperty.call(localizedNumbers, word)
         );
+
         const quantity = quantityWord
-            ? Number(quantityWord) || localizedNumbers[quantityWord]
+            ? (/^\d+(?:\.\d+)?$/.test(quantityWord)
+                ? Number(quantityWord)
+                : localizedNumbers[quantityWord])
             : null;
 
         if (!quantity || quantity <= 0) {
-            showMessages("Please include a quantity, for example: 10 पैकेट दूध जोड़ो.", true);
+            showMessages("Please include a valid quantity.", true);
             return true;
         }
 
-        const unitWord = words.find((word) => localizedUnits[word]);
+        const unitWord = words.find(word => localizedUnits[word]);
         const unit = localizedUnits[unitWord] || "units";
-        const productName = productWords
-            .filter((word) =>
-                !/^\d+(?:\.\d+)?$/.test(word) &&
-                !Object.prototype.hasOwnProperty.call(localizedNumbers, word) &&
-                !localizedUnits[word] &&
-                !localizedAddWords.has(word) &&
-                !localizedReviewFillers.has(word)
-            )
-            .join(" ");
+
+        const productName = productWords.filter((word, index) =>
+            !/^\d+(?:\.\d+)?$/.test(words[index]) &&
+            !Object.prototype.hasOwnProperty.call(localizedNumbers, words[index]) &&
+            !localizedUnits[words[index]] &&
+            !localizedAddWords.has(words[index]) &&
+            !localizedFillers.has(words[index])
+        ).join(" ");
 
         if (!productName) {
             showMessages("Please include the product name in your command.", true);
@@ -280,18 +300,16 @@ function readLocalizedCommands(command, submittedCommand) {
         return true;
     }
 
-    if (words.some((word) => localizedReviewWords.has(word))) {
-        const productName = productWords
-            .filter((word) =>
-                !localizedReviewWords.has(word) &&
-                !localizedReviewFillers.has(word) &&
-                !localizedAddWords.has(word) &&
-                !localizedUnits[word]
-            )
-            .join(" ");
+    if (isReviewing) {
+
+        const productName = productWords.filter((word, index) =>
+            !localizedReviewWords.has(words[index]) &&
+            !localizedReviewFillers.has(words[index]) &&
+            !localizedUnits[words[index]]
+        ).join(" ");
 
         if (!productName) {
-            showMessages("Please say the product name you want to review.", true);
+            showMessages("Please include the product name you want to review.", true);
             return true;
         }
 
@@ -303,7 +321,8 @@ function readLocalizedCommands(command, submittedCommand) {
 }
 
 
-function readCommands(command) {
+
+function readingCommands(command) {
     const cleanCommand = command.trim().toLowerCase();
     const submittedCommand = commandInput.value.trim();
 
@@ -335,7 +354,7 @@ function readCommands(command) {
 
     const removeMatch = cleanCommand.match(/^(?:remove|delete)\s+(.+)$/);
     if (removeMatch) {
-        finishCommand(removeStock(removeMatch[1].trim()), submittedCommand);
+        finishCommand(removeingStock(removeMatch[1].trim()), submittedCommand);
         return;
     }
     
@@ -371,7 +390,7 @@ function readCommands(command) {
 }
 
 
-async function removeStock(productName) {
+async function removeingStock(productName) {
     const response = await fetch(
         `/api/stock?search=${encodeURIComponent(productName)}`
     );
