@@ -54,18 +54,18 @@ h2 {
     border: 1px solid #dce5dc;
     border-radius: 30px;
     background: #fff;
-    color: #4b6651;
-    font-size: 13px;
+    color: #6e9276;
+    font-size: 17px;
     white-space: nowrap;
 }
 
 .status-dot {
     display: inline-block;
-    width: 8px;
+    width: 10px;
     height: 8px;
-    margin-right: 6px;
+    margin-right: 7px;
     border-radius: 50%;
-    background: #6edd97;
+    background: #6bbc89;
 }
 
 .voice-card, .stock-card {
@@ -73,8 +73,8 @@ h2 {
     padding: 26px;
     border: 1px solid #f0fbee;
     border-radius: 18px;
-    background: #fff;
-    box-shadow: 0 8px 25px rgba(30, 50, 35, 0.04);
+    background: #f2ecec;
+    box-shadow: 0 8px 25px rgba(68, 102, 76, 0.04);
 }
 
 .section-heading {
@@ -98,9 +98,9 @@ h2 {
 label {
     display: block;
     margin: 16px 0 8px;
-    color: #464c47;
-    font-size: 13px;
-    font-weight: bold;
+    color: #66976f;
+    font-size: 15px;
+    font-weight: italic;
 }
 
 input, select {
@@ -110,7 +110,7 @@ input, select {
     border: 1px solid #dce3dc;
     border-radius: 9px;
     background: #fff;
-    color: #202820;
+    color: #555768;
     font: inherit;
 }
 
@@ -143,7 +143,7 @@ input:focus, select:focus {
 }
 
 .primary {
-    background: #59bd7e;
+    background: #605da8;
     color: #fff;
 }
 
@@ -188,7 +188,7 @@ input:focus, select:focus {
     padding: 12px 14px;
     border-radius: 9px;
     background: #edefed;
-    color: #315c3c;
+    color: #4f7c5a;
     font-size: 14px;
 }
 
