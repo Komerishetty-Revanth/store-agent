@@ -34,7 +34,7 @@ async function loadStocking(searchText = "") {
             return;
         }
 
-        products.forEachone((product) => {
+        products.forEach((product) => {
             const row = document.createElement("tr");
 
             const nameCell = document.createElement("td");
@@ -288,7 +288,7 @@ async function deleteProduct(productId) {
 }
 
 
-voiceButton.addEventListener("click", startVoiceRecognition);
+voiceButton.addEventListener("click", VoiceRecognition);
 stopButton.addEventListener("click", stopRecognition);
 
 runButton.addEventListener("click", () => {
