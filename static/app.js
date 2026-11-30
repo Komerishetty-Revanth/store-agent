@@ -355,12 +355,12 @@ function VoiceRecognition() {
 
     recognition = new SpeechRecognition();
     recognition.lang = languageSelect.value;
-    recognition.continuous = false;
+    recognition.continuous = true;
     recognition.interimResults = true;
 
     finalSpeech = "";
     commandInput.value = "";
-    voiceStatus.textContent = "Listening... speak your stock command.";
+    voiceStatus.textContent = "Listening... speak your stock command, then press Stop.";
     voiceButton.disabled = true;
     stopButton.disabled = false;
 
