@@ -103,12 +103,28 @@ async function reviewStock(productName) {
 
     if (!exactProduct) {
         showMessages(`I could not find ${productName} in your stock.`, true);
-        return;
+        return false;
     }
 
     showMessages(
         `${exactProduct.product_name}: ${exactProduct.quantity} ${exactProduct.unit} available.`
     );
+    return true;
+}
+
+
+function finishCommand(action, submittedCommand) {
+    action.then((succeeded) => {
+        if (succeeded === false || commandInput.value.trim() !== submittedCommand) {
+            return;
+        }
+
+        commandInput.value = "";
+        finalSpeech = "";
+        voiceStatus.textContent = "";
+    }).catch((error) => {
+        showMessages(error.message, true);
+    });
 }
 
 
@@ -170,7 +186,7 @@ const localizedFillers = new Set([
     "ఉంది", "ఉన్నాయి", "లోని", "నిల్వ", "lo", "ku", "ki", "yokka"
 ]);
 
-function readLocalizedCommands(command) {
+function readLocalizedCommands(command, submittedCommand) {
     const words = command
         .toLowerCase()
         .replace(/[.,!?।]/g, " ")
@@ -209,9 +225,7 @@ function readLocalizedCommands(command) {
             return true;
         }
 
-        addStocks(productName, quantity, unit).catch((error) => {
-            showMessages(error.message, true);
-        });
+        finishCommand(addStocks(productName, quantity, unit), submittedCommand);
         return true;
     }
 
@@ -229,9 +243,7 @@ function readLocalizedCommands(command) {
             return true;
         }
 
-        reviewStock(productName).catch((error) => {
-            showMessages(error.message, true);
-        });
+        finishCommand(reviewStock(productName), submittedCommand);
         return true;
     }
 
@@ -241,8 +253,9 @@ function readLocalizedCommands(command) {
 
 function readCommands(command) {
     const cleanCommand = command.trim().toLowerCase();
+    const submittedCommand = commandInput.value.trim();
 
-    if (readLocalizedCommands(cleanCommand)) {
+    if (readLocalizedCommands(cleanCommand, submittedCommand)) {
         return;
     }
 
@@ -261,9 +274,10 @@ function readCommands(command) {
             return;
         }
 
-        addStocks(productName, quantity, normaliseUnit(unit)).catch((error) => {
-            showMessages(error.message, true);
-        });
+        finishCommand(
+            addStocks(productName, quantity, normaliseUnit(unit)),
+            submittedCommand
+        );
         return;
     }
 
@@ -289,9 +303,7 @@ function readCommands(command) {
             return;
         }
 
-        reviewStock(productName).catch((error) => {
-            showMessages(error.message, true);
-        });
+        finishCommand(reviewStock(productName), submittedCommand);
         return;
     }
 
