@@ -14,6 +14,7 @@ Open [http://localhost:3000](http://localhost:3000). This starts a local copy; i
 
 - Add stock by typing a command such as `add 10 packets of milk`, or use browser speech recognition.
 - Check stock with commands such as `review milk stock`.
+- Hindi examples: `दूध में 10 पैकेट जोड़ो` and `दूध का स्टॉक बताओ`. Telugu examples: `పది ప్యాకెట్లు పాలు జోడించండి` and `పాలు స్టాక్ ఎంత ఉంది`. Speak product names as they appear in your inventory.
 - Search the inventory and remove products from the table.
 
 ## Data and privacy
