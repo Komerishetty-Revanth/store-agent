@@ -1,0 +1,13 @@
+services:
+  store:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      DB_PATH: /data/store.db
+    volumes:
+      - store-data:/data
+    restart: unless-stopped
+
+volumes:
+  store-data:
