@@ -49,8 +49,7 @@ def geting_stock():
         else:
             rows = connection.execute(
                 "SELECT id, product_name, quantity, unit FROM stock "
-                "ORDER BY product_name"
-                "product_name COLLATE NOCASE"
+                "ORDER BY product_name COLLATE NOCASE"
             ).fetchall()
 
     return jsonify([dict(row) for row in rows])
