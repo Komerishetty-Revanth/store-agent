@@ -2,7 +2,6 @@ import math
 import os
 import sqlite3
 from pathlib import Path
-
 from flask import Flask, jsonify, render_template, request
 
 app = Flask(__name__)
@@ -51,6 +50,7 @@ def geting_stock():
             rows = connection.execute(
                 "SELECT id, product_name, quantity, unit FROM stock "
                 "ORDER BY product_name"
+                "product_name COLLATE NOCASE"
             ).fetchall()
 
     return jsonify([dict(row) for row in rows])
@@ -64,7 +64,7 @@ def adding_stock():
 
     products_name = data.get("product_name", "")
     if not isinstance(products_name, str):
-        return jsonify({"error": "Please provide a product name."}), 400
+        return jsonify({"error": "Please provide a perfect product ."}), 400
     products_name = products_name.strip()
 
     unit = data.get("unit", "units")
@@ -122,7 +122,7 @@ def remove_stock(product_id):
 
 
 @app.route("/api/health", methods=["GET"])
-def health():
+def work():
     return jsonify({"status": "ok"})
 
 

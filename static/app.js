@@ -186,6 +186,14 @@ const localizedFillers = new Set([
     "ఉంది", "ఉన్నాయి", "లోని", "నిల్వ", "lo", "ku", "ki", "yokka"
 ]);
 
+const localizedReviewFillers = new Set([
+    "of", "the", "please", "stock", "स्टॉक", "में", "का", "की", "के",
+    "को", "से", "कृपया", "है", "हैं", "मेंसे",
+    "mein", "me", "ka", "ki", "ke", "ko", "se", "hai", "hain",
+    "లో", "కు", "కి", "యొక్క", "స్టాక్", "దయచేసి",
+    "ఉంది", "ఉన్నాయి", "లోని", "నిల్వ", "lo", "ku", "ki", "yokka"
+]);
+
 function readLocalizedCommands(command, submittedCommand) {
     const words = command
         .toLowerCase()
@@ -216,7 +224,7 @@ function readLocalizedCommands(command, submittedCommand) {
                 !Object.prototype.hasOwnProperty.call(localizedNumbers, word) &&
                 !localizedUnits[word] &&
                 !localizedAddWords.has(word) &&
-                !localizedFillers.has(word)
+                !localizedReviewFillers.has(word)
             )
             .join(" ");
 
@@ -233,7 +241,7 @@ function readLocalizedCommands(command, submittedCommand) {
         const productName = words
             .filter((word) =>
                 !localizedReviewWords.has(word) &&
-                !localizedFillers.has(word) &&
+                !localizedReviewFillers.has(word) &&
                 !localizedUnits[word]
             )
             .join(" ");
@@ -259,7 +267,7 @@ function readCommands(command) {
         return;
     }
 
-    // Examples: add 10 packets of milk / add 2 kg rice
+    
     const addMatch = cleanCommand.match(
         /^add\s+(\d+(?:\.\d+)?)\s+(?:(kg|kilograms?|g|grams?|litres?|liters?|l|packets?|pieces?|boxes?|bottles?|units?)\s+of\s+)?(.+)$/
     );
@@ -281,7 +289,7 @@ function readCommands(command) {
         return;
     }
 
-    // Examples: review milk stock / check rice / how much milk is available
+    
     let productName = cleanCommand
         .replace(/^review\s+/, "")
         .replace(/^check\s+/, "")
@@ -314,7 +322,7 @@ function readCommands(command) {
 }
 
 
-function normaliseUnit(unit) {
+function normalUnit(unit) {
     const units = {
         kilogram: "kg",
         kilograms: "kg's",
@@ -423,7 +431,7 @@ async function deleteProduct(productId) {
             throw new Error(result.error || "Could not delete product.");
         }
 
-        showMessages("Product deleted.");
+        showMessages("Product removed.");
         await loadStocking(searchInput.value.trim());
     } catch (error) {
         showMessages(error.message, true);
