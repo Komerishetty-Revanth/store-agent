@@ -148,6 +148,14 @@ const localizedAddWords = new Set([
     "కలపండి", "పెంచండి", "jodinchu", "kalapandi"
 ]);
 
+const localizedRemoveWords = new Set([
+    "remove", "review", "check", "how much", "stock of", "available",
+    "हटाओ", "हटाएं", "जाँच", "जांच", "देखो", "देखें", "बताओ", "बताइए",
+    "dekho", "batao", "dikhao", "kitna",
+    "తొలగించు", "తొలగించండి", "చూడండి", "చూడు", "చెప్పండి", "చెప్పు",
+    "chudandi", "cheppandi"
+]);
+
 const localizedReviewWords = new Set([
     "देखो", "देखें", "बताओ", "बताइए", "बताएं", "दिखाओ", "चेक", "जांच",
     "जाँच", "कितना", "कितनी", "कितने", "dekho", "batao", "dikhao", "kitna",

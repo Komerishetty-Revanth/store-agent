@@ -64,7 +64,7 @@ def adding_stock():
 
     products_name = data.get("product_name", "")
     if not isinstance(products_name, str):
-        return jsonify({"error": "Please provide a perfect product ."}), 400
+        return jsonify({"error": "Please provide a perfect product name."}), 400
     products_name = products_name.strip()
 
     unit = data.get("unit", "units")
