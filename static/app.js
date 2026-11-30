@@ -474,16 +474,18 @@ function VoiceRecognition() {
         let presentWords = "";
 
         for (let i = event.resultIndex; i < event.results.length; i += 1) {
-            const words = event.results[i][0].transcript;
+            const words = event.results[i][0].transcript.trim();
 
             if (event.results[i].isFinal) {
-                finalSpeech += words;
+                finalSpeech = `${finalSpeech} ${words}`.trim();
             } else {
-                presentWords += words;
+                presentWords = `${presentWords} ${words}`.trim();
             }
         }
 
-        commandInput.value = (finalSpeech + " " + presentWords).trim();
+        commandInput.value = `${finalSpeech} ${presentWords}`
+            .replace(/\s+/g, " ")
+            .trim();
     };
 
     recognition.onerror = (event) => {

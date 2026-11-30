@@ -5,10 +5,10 @@
 Install and start Docker Desktop, then run this in PowerShell:
 
 ```powershell
-git clone https://github.com/Komerishetty-Revanth/store-agent.git; cd store-agent; docker compose up --build
+git clone https://github.com/Komerishetty-Revanth/store-agent.git; if ($LASTEXITCODE -ne 0) { throw "Could not clone store-agent." }; Set-Location .\store-agent; docker compose up --build
 ```
 
-Open [http://localhost:3000](http://localhost:3000). This starts a local copy; it does not publish a website. Press `Ctrl+C` to stop it.
+This requires Git and Docker Desktop to be installed and Docker Desktop to be running. Open [http://localhost:3000](http://localhost:3000) after Compose reports the service is running. This starts a local copy; it does not publish a website. Press `Ctrl+C` to stop it.
 
 ## What it does
 
